@@ -1,0 +1,997 @@
+{
+  "status": "passed",
+  "questions": 25,
+  "documents": 34,
+  "collection_id": "technical-v1",
+  "generated_at": "2026-12-14T18:10:25.135769+00:00",
+  "hybrid_answer": "gateway mock",
+  "vector_answer": "extractive baseline",
+  "minimum": {
+    "recall_at_5": 0.8,
+    "mrr": 0.65,
+    "citation_accuracy": 0.55,
+    "groundedness": 0.55,
+    "quote_integrity": 1.0
+  },
+  "dataset": "golden",
+  "failed_metrics": [],
+  "source_sha256": {
+    "run.py": "9397f57bf9cbebf70fb5c36b8789551bdf2afb0e22722406fa3a73ff63df1de6",
+    "documents.json": "f8811af7b16720e421de5b260c51ae205582b3f25bfaea39c06d791c18fa5c11",
+    "golden.json": "9f275250e2aff3606ebbda2691fd12595ebff046ba3fedff9cb24a8a24b45223"
+  },
+  "vector": {
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "quote_integrity": 1.0,
+    "citation_accuracy": 1.0,
+    "groundedness": 1.0
+  },
+  "hybrid": {
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "quote_integrity": 1.0,
+    "citation_accuracy": 1.0,
+    "groundedness": 1.0
+  },
+  "cases": {
+    "vector": [
+      {
+        "question": "How does a destination reject writes from a stale worker after a lease expires?",
+        "retrieved": [
+          "lease-fence",
+          "heartbeat",
+          "inbox",
+          "breaker",
+          "sliding"
+        ],
+        "relevant": [
+          "lease-fence"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "lease-fence",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Why renew the visibility timeout during long tasks?",
+        "retrieved": [
+          "heartbeat",
+          "lease-time",
+          "retry-jitter",
+          "rrf",
+          "wal"
+        ],
+        "relevant": [
+          "heartbeat",
+          "lease-time"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "heartbeat",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can an outbox preserve publication after a broker outage?",
+        "retrieved": [
+          "outbox",
+          "inbox",
+          "breaker",
+          "stream",
+          "lease-time"
+        ],
+        "relevant": [
+          "outbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "outbox",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What table prevents duplicate consumer updates during redelivery?",
+        "retrieved": [
+          "inbox",
+          "singleflight",
+          "negative-cache",
+          "tx-lock",
+          "backpressure"
+        ],
+        "relevant": [
+          "inbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "inbox",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can random delays prevent synchronized retry spikes?",
+        "retrieved": [
+          "retry-jitter",
+          "semantic",
+          "backpressure",
+          "ttft",
+          "stream"
+        ],
+        "relevant": [
+          "retry-jitter"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "retry-jitter",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What does a half-open circuit admit after cooldown?",
+        "retrieved": [
+          "breaker",
+          "cache-aside",
+          "lease-fence",
+          "stream",
+          "wal"
+        ],
+        "relevant": [
+          "breaker"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "breaker",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which token bucket setting bounds the initial burst?",
+        "retrieved": [
+          "bucket",
+          "ttft",
+          "lease-fence",
+          "sliding",
+          "wal"
+        ],
+        "relevant": [
+          "bucket"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "bucket",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which rate limiter avoids double bursts near fixed boundaries?",
+        "retrieved": [
+          "sliding",
+          "bucket",
+          "chunking",
+          "mrr",
+          "cache-aside"
+        ],
+        "relevant": [
+          "sliding"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "sliding",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do concurrent Redis clients avoid spending the same quota token?",
+        "retrieved": [
+          "redis-script",
+          "singleflight",
+          "lease-fence",
+          "bucket",
+          "crdt"
+        ],
+        "relevant": [
+          "redis-script"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "redis-script",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can one fetch prevent a cache stampede when a hot key expires?",
+        "retrieved": [
+          "singleflight",
+          "semantic",
+          "redis-script",
+          "bm25",
+          "rrf"
+        ],
+        "relevant": [
+          "singleflight"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "singleflight",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do I reduce repeated lookups for absent records?",
+        "retrieved": [
+          "negative-cache",
+          "inverted",
+          "inbox",
+          "wal",
+          "outbox"
+        ],
+        "relevant": [
+          "negative-cache"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "negative-cache",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What must be included in a semantic cache partition to isolate private responses?",
+        "retrieved": [
+          "semantic",
+          "cache-aside",
+          "singleflight",
+          "inverted",
+          "negative-cache"
+        ],
+        "relevant": [
+          "semantic"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "semantic",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "When does the dot product equal cosine similarity?",
+        "retrieved": [
+          "cosine",
+          "tx-lock",
+          "crdt",
+          "semantic",
+          "backpressure"
+        ],
+        "relevant": [
+          "cosine"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "cosine",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can we combine retrieval lists whose raw scores are incompatible?",
+        "retrieved": [
+          "rrf",
+          "bm25",
+          "singleflight",
+          "ttft",
+          "inverted"
+        ],
+        "relevant": [
+          "rrf"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "rrf",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which PostgreSQL inverted index maps lexemes to matching rows?",
+        "retrieved": [
+          "inverted",
+          "ngram",
+          "skip",
+          "bucket",
+          "lease-fence"
+        ],
+        "relevant": [
+          "inverted"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "inverted",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What preserves context at boundaries between adjacent document chunks?",
+        "retrieved": [
+          "chunking",
+          "bm25",
+          "sliding",
+          "tx-lock",
+          "crdt"
+        ],
+        "relevant": [
+          "chunking"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "chunking",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do the denominators differ in precision at k and recall at k?",
+        "retrieved": [
+          "precision",
+          "recall",
+          "stream",
+          "chunking",
+          "ngram"
+        ],
+        "relevant": [
+          "recall",
+          "precision"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "precision",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which ranking metric rewards the first relevant hit near the top?",
+        "retrieved": [
+          "mrr",
+          "precision",
+          "recall",
+          "ttft",
+          "inverted"
+        ],
+        "relevant": [
+          "mrr"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "mrr",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "When should a timer stop for time to first token in a stream?",
+        "retrieved": [
+          "ttft",
+          "redis-script",
+          "wal",
+          "sliding",
+          "bucket"
+        ],
+        "relevant": [
+          "ttft"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "ttft",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Why avoid streaming fallback after partial output reaches the client?",
+        "retrieved": [
+          "stream",
+          "websocket",
+          "tx-lock",
+          "ttft",
+          "negative-cache"
+        ],
+        "relevant": [
+          "stream"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "stream",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What delimiter ends a server-sent event across multiple transport packets?",
+        "retrieved": [
+          "sse",
+          "inbox",
+          "outbox",
+          "ttft",
+          "retry-jitter"
+        ],
+        "relevant": [
+          "sse"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "sse",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How does backpressure bound memory when a downstream reader is slow?",
+        "retrieved": [
+          "backpressure",
+          "cache-aside",
+          "singleflight",
+          "ttft",
+          "retry-jitter"
+        ],
+        "relevant": [
+          "backpressure"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "backpressure",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can Postgres workers claim jobs without waiting on rows locked by other workers?",
+        "retrieved": [
+          "skip",
+          "lease-fence",
+          "bm25",
+          "inverted",
+          "crdt"
+        ],
+        "relevant": [
+          "skip"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "skip",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What does crash recovery replay from a checkpoint in PostgreSQL?",
+        "retrieved": [
+          "wal",
+          "lease-time",
+          "ttft",
+          "bucket",
+          "lease-fence"
+        ],
+        "relevant": [
+          "wal"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "wal",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Where can an operator inspect and replay a poison message after repeated failures?",
+        "retrieved": [
+          "dlq",
+          "negative-cache",
+          "breaker",
+          "outbox",
+          "bm25"
+        ],
+        "relevant": [
+          "dlq"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "dlq",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "How does a destination reject writes from a stale worker after a lease expires?",
+        "retrieved": [
+          "lease-fence",
+          "heartbeat",
+          "wal",
+          "sliding",
+          "cache-aside"
+        ],
+        "relevant": [
+          "lease-fence"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "lease-fence",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Why renew the visibility timeout during long tasks?",
+        "retrieved": [
+          "heartbeat",
+          "lease-time",
+          "chunking",
+          "bucket",
+          "ttft"
+        ],
+        "relevant": [
+          "heartbeat",
+          "lease-time"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "heartbeat",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can an outbox preserve publication after a broker outage?",
+        "retrieved": [
+          "outbox",
+          "breaker",
+          "inbox",
+          "chunking",
+          "stream"
+        ],
+        "relevant": [
+          "outbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "outbox",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What table prevents duplicate consumer updates during redelivery?",
+        "retrieved": [
+          "inbox",
+          "singleflight",
+          "tx-lock",
+          "backpressure",
+          "outbox"
+        ],
+        "relevant": [
+          "inbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "inbox",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can random delays prevent synchronized retry spikes?",
+        "retrieved": [
+          "retry-jitter",
+          "backpressure",
+          "singleflight",
+          "stream",
+          "dlq"
+        ],
+        "relevant": [
+          "retry-jitter"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "retry-jitter",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What does a half-open circuit admit after cooldown?",
+        "retrieved": [
+          "breaker",
+          "cache-aside",
+          "lease-fence",
+          "stream",
+          "wal"
+        ],
+        "relevant": [
+          "breaker"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "breaker",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which token bucket setting bounds the initial burst?",
+        "retrieved": [
+          "bucket",
+          "ttft",
+          "lease-fence",
+          "ngram",
+          "sliding"
+        ],
+        "relevant": [
+          "bucket"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "bucket",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which rate limiter avoids double bursts near fixed boundaries?",
+        "retrieved": [
+          "sliding",
+          "bucket",
+          "chunking",
+          "mrr",
+          "retry-jitter"
+        ],
+        "relevant": [
+          "sliding"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "sliding",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do concurrent Redis clients avoid spending the same quota token?",
+        "retrieved": [
+          "redis-script",
+          "bucket",
+          "ttft",
+          "crdt",
+          "singleflight"
+        ],
+        "relevant": [
+          "redis-script"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "redis-script",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can one fetch prevent a cache stampede when a hot key expires?",
+        "retrieved": [
+          "singleflight",
+          "semantic",
+          "cache-aside",
+          "negative-cache",
+          "redis-script"
+        ],
+        "relevant": [
+          "singleflight"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "singleflight",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do I reduce repeated lookups for absent records?",
+        "retrieved": [
+          "negative-cache",
+          "wal",
+          "chunking",
+          "dlq",
+          "inverted"
+        ],
+        "relevant": [
+          "negative-cache"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "negative-cache",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What must be included in a semantic cache partition to isolate private responses?",
+        "retrieved": [
+          "semantic",
+          "cache-aside",
+          "singleflight",
+          "negative-cache",
+          "ttft"
+        ],
+        "relevant": [
+          "semantic"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "semantic",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "When does the dot product equal cosine similarity?",
+        "retrieved": [
+          "cosine",
+          "semantic",
+          "tx-lock",
+          "crdt",
+          "backpressure"
+        ],
+        "relevant": [
+          "cosine"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "cosine",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can we combine retrieval lists whose raw scores are incompatible?",
+        "retrieved": [
+          "rrf",
+          "bm25",
+          "inverted",
+          "recall",
+          "stream"
+        ],
+        "relevant": [
+          "rrf"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "rrf",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which PostgreSQL inverted index maps lexemes to matching rows?",
+        "retrieved": [
+          "inverted",
+          "ngram",
+          "skip",
+          "bm25",
+          "wal"
+        ],
+        "relevant": [
+          "inverted"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "inverted",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What preserves context at boundaries between adjacent document chunks?",
+        "retrieved": [
+          "chunking",
+          "bm25",
+          "recall",
+          "crdt",
+          "sliding"
+        ],
+        "relevant": [
+          "chunking"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "chunking",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How do the denominators differ in precision at k and recall at k?",
+        "retrieved": [
+          "precision",
+          "recall",
+          "hnsw",
+          "crdt",
+          "skip"
+        ],
+        "relevant": [
+          "recall",
+          "precision"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "precision",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Which ranking metric rewards the first relevant hit near the top?",
+        "retrieved": [
+          "mrr",
+          "precision",
+          "recall",
+          "ttft",
+          "inverted"
+        ],
+        "relevant": [
+          "mrr"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "mrr",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "When should a timer stop for time to first token in a stream?",
+        "retrieved": [
+          "ttft",
+          "redis-script",
+          "bucket",
+          "stream",
+          "backpressure"
+        ],
+        "relevant": [
+          "ttft"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "ttft",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Why avoid streaming fallback after partial output reaches the client?",
+        "retrieved": [
+          "stream",
+          "websocket",
+          "ttft",
+          "tx-lock",
+          "redis-script"
+        ],
+        "relevant": [
+          "stream"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "stream",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What delimiter ends a server-sent event across multiple transport packets?",
+        "retrieved": [
+          "sse",
+          "outbox",
+          "inbox",
+          "ttft",
+          "websocket"
+        ],
+        "relevant": [
+          "sse"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "sse",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How does backpressure bound memory when a downstream reader is slow?",
+        "retrieved": [
+          "backpressure",
+          "cache-aside",
+          "sliding",
+          "bucket",
+          "singleflight"
+        ],
+        "relevant": [
+          "backpressure"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "backpressure",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "How can Postgres workers claim jobs without waiting on rows locked by other workers?",
+        "retrieved": [
+          "skip",
+          "lease-fence",
+          "bm25",
+          "crdt",
+          "inverted"
+        ],
+        "relevant": [
+          "skip"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "skip",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "What does crash recovery replay from a checkpoint in PostgreSQL?",
+        "retrieved": [
+          "wal",
+          "lease-time",
+          "inverted",
+          "websocket",
+          "dlq"
+        ],
+        "relevant": [
+          "wal"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "wal",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "Where can an operator inspect and replay a poison message after repeated failures?",
+        "retrieved": [
+          "dlq",
+          "breaker",
+          "negative-cache",
+          "wal",
+          "crdt"
+        ],
+        "relevant": [
+          "dlq"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "dlq",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      }
+    ]
+  }
+}

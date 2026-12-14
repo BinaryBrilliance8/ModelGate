@@ -1,0 +1,59 @@
+{
+  "scenario": "steady",
+  "virtualUsers": 16,
+  "targetSeconds": 20,
+  "mock": true,
+  "cache": "exact",
+  "runDurationMs": 20188.740504,
+  "metrics": {
+    "gateway_requests": {
+      "count": 4844,
+      "rate": 239.93572055870735
+    },
+    "gateway_error_rate": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 4844
+    },
+    "gateway_hit_rate": {
+      "rate": 0.5,
+      "passes": 2422,
+      "fails": 2422
+    },
+    "proxy_overhead_ms": {
+      "p(99)": 138.00893299999998,
+      "max": 154.1153,
+      "count": 2422,
+      "med": 20.49465,
+      "p(95)": 98.84160499999993
+    },
+    "hit_http_ms": {
+      "count": 2422,
+      "med": 10.30124,
+      "p(95)": 40.0799689,
+      "p(99)": 87.74094915999999,
+      "max": 119.262632
+    },
+    "miss_http_ms": {
+      "count": 2422,
+      "med": 107.0222735,
+      "p(95)": 190.72349195,
+      "p(99)": 227.62637067,
+      "max": 284.043784
+    },
+    "http_req_failed": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 4847
+    },
+    "checks": {
+      "rate": 1,
+      "passes": 4844,
+      "fails": 0
+    },
+    "iterations": {
+      "count": 2422,
+      "rate": 119.96786027935367
+    }
+  }
+}

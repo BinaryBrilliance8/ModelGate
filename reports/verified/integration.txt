@@ -1,0 +1,22 @@
+✔ tenant credentials never confer admin or fault-injection access (91.461942ms)
+✔ a freshly issued key works, is never listed in clear text and stops working after revocation (133.831621ms)
+✔ real TCP stream delivers incremental UTF-8 text and one terminal marker (127.552043ms)
+✔ exact hits save work while a different tenant receives an independent miss (812.901626ms)
+ℹ HTTP exact median miss=85.96 ms hit=3.71 ms
+✔ semantic lookup reuses paraphrases and preserves tenant boundaries (631.716878ms)
+ℹ HTTP semantic median miss=98.31 ms hit=10.20 ms
+✔ atomic RPM and TPM limits hold across concurrent bursts (267.782129ms)
+✔ a refused budget reservation cannot change the balance (19.743643ms)
+✔ gateway returns cited evidence from the indexed evaluation collection (124.71585ms)
+✔ a post-commit fault ends the prefix with an error and never splices a fallback (179.296597ms)
+✔ timeouts before first text select the secondary without exposing partial data (7200.387079ms)
+✔ a failing primary opens its circuit, gets bypassed, then accepts one recovery probe (6525.804486ms)
+✔ the asynchronous telemetry log records usage, timings, fallbacks and cache savings (12.140345ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16216.460563

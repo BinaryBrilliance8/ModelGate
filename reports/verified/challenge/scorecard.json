@@ -1,0 +1,421 @@
+{
+  "status": "passed",
+  "questions": 10,
+  "documents": 34,
+  "collection_id": "technical-v1",
+  "generated_at": "2026-12-14T18:10:27.104910+00:00",
+  "hybrid_answer": "gateway mock",
+  "vector_answer": "extractive baseline",
+  "minimum": {
+    "quote_integrity": 1.0
+  },
+  "dataset": "challenge",
+  "failed_metrics": [],
+  "source_sha256": {
+    "run.py": "9397f57bf9cbebf70fb5c36b8789551bdf2afb0e22722406fa3a73ff63df1de6",
+    "documents.json": "f8811af7b16720e421de5b260c51ae205582b3f25bfaea39c06d791c18fa5c11",
+    "challenge.json": "173257fdb67ed3a7b7c33bb9c1db3cb256d69979420c918dde8f4c31794c103d"
+  },
+  "vector": {
+    "recall_at_5": 0.6,
+    "mrr": 0.2783333333333333,
+    "quote_integrity": 1.0,
+    "citation_accuracy": 0.1,
+    "groundedness": 0.1
+  },
+  "hybrid": {
+    "recall_at_5": 0.7,
+    "mrr": 0.42000000000000004,
+    "quote_integrity": 1.0,
+    "citation_accuracy": 0.2,
+    "groundedness": 0.2
+  },
+  "cases": {
+    "vector": [
+      {
+        "question": "A machine resumes after a stop-the-world pause. Its replacement already finished the job. What stops the old machine clobbering the result?",
+        "retrieved": [
+          "stream",
+          "backpressure",
+          "heartbeat",
+          "rrf",
+          "breaker"
+        ],
+        "relevant": [
+          "lease-fence"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "stream",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "The DB says the order shipped but the broker was unavailable. How can we make sure downstream subscribers eventually hear about it?",
+        "retrieved": [
+          "negative-cache",
+          "cache-aside",
+          "skip",
+          "outbox",
+          "lease-time"
+        ],
+        "relevant": [
+          "outbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "citation": "negative-cache",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "The service is healthy again but all my clients keep waking up together and knocking it over. How do I scatter those attempts?",
+        "retrieved": [
+          "lease-time",
+          "bucket",
+          "mrr",
+          "negative-cache",
+          "redis-script"
+        ],
+        "relevant": [
+          "retry-jitter"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "lease-time",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "An item that never existed gets searched thousands of times a minute. Can we spare the database without permanently hiding a later insert?",
+        "retrieved": [
+          "negative-cache",
+          "outbox",
+          "bm25",
+          "cache-aside",
+          "singleflight"
+        ],
+        "relevant": [
+          "negative-cache"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "negative-cache",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "I see perfect scores if the answer lands fifth or first. Which evaluation would reward putting the useful link at the top instead?",
+        "retrieved": [
+          "ttft",
+          "mrr",
+          "websocket",
+          "dlq",
+          "breaker"
+        ],
+        "relevant": [
+          "mrr"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "ttft",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "Two ranked lists disagree. One gives cosine distances and another assigns text weights. Can I merge them without calibrating the scores?",
+        "retrieved": [
+          "cosine",
+          "hnsw",
+          "rrf",
+          "inverted",
+          "outbox"
+        ],
+        "relevant": [
+          "rrf"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "citation": "cosine",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "A new model responds with headers almost immediately, yet users stare at a blank box for a second. Which measurement should I report?",
+        "retrieved": [
+          "backpressure",
+          "singleflight",
+          "bm25",
+          "sliding",
+          "semantic"
+        ],
+        "relevant": [
+          "ttft"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "backpressure",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "The socket client has a terrible connection. How can my proxy keep streaming without using up all its RAM?",
+        "retrieved": [
+          "websocket",
+          "backpressure",
+          "bucket",
+          "redis-script",
+          "lease-fence"
+        ],
+        "relevant": [
+          "backpressure"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "websocket",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "A locked row at the head of our work list blocks all consumers even though there are other available items. How can the database help?",
+        "retrieved": [
+          "outbox",
+          "lease-time",
+          "bm25",
+          "recall",
+          "skip"
+        ],
+        "relevant": [
+          "skip"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.2,
+        "citation": "outbox",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "Our search surface returns only three useful links in the top five and misses two additional valid ones. Which two metrics capture these different problems?",
+        "retrieved": [
+          "crdt",
+          "negative-cache",
+          "rrf",
+          "hnsw",
+          "stream"
+        ],
+        "relevant": [
+          "precision",
+          "recall"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "crdt",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      }
+    ],
+    "hybrid": [
+      {
+        "question": "A machine resumes after a stop-the-world pause. Its replacement already finished the job. What stops the old machine clobbering the result?",
+        "retrieved": [
+          "backpressure",
+          "rrf",
+          "lease-time",
+          "recall",
+          "mrr"
+        ],
+        "relevant": [
+          "lease-fence"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "backpressure",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "The DB says the order shipped but the broker was unavailable. How can we make sure downstream subscribers eventually hear about it?",
+        "retrieved": [
+          "outbox",
+          "skip",
+          "backpressure",
+          "inbox",
+          "crdt"
+        ],
+        "relevant": [
+          "outbox"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "outbox",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "The service is healthy again but all my clients keep waking up together and knocking it over. How do I scatter those attempts?",
+        "retrieved": [
+          "redis-script",
+          "skip",
+          "crdt",
+          "singleflight",
+          "websocket"
+        ],
+        "relevant": [
+          "retry-jitter"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "redis-script",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "An item that never existed gets searched thousands of times a minute. Can we spare the database without permanently hiding a later insert?",
+        "retrieved": [
+          "negative-cache",
+          "bm25",
+          "ttft",
+          "cache-aside",
+          "outbox"
+        ],
+        "relevant": [
+          "negative-cache"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "citation": "negative-cache",
+        "quote_integrity": true,
+        "citation_accuracy": true,
+        "groundedness": true
+      },
+      {
+        "question": "I see perfect scores if the answer lands fifth or first. Which evaluation would reward putting the useful link at the top instead?",
+        "retrieved": [
+          "ttft",
+          "mrr",
+          "dlq",
+          "precision",
+          "chunking"
+        ],
+        "relevant": [
+          "mrr"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "ttft",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "Two ranked lists disagree. One gives cosine distances and another assigns text weights. Can I merge them without calibrating the scores?",
+        "retrieved": [
+          "cosine",
+          "rrf",
+          "inverted",
+          "bm25",
+          "outbox"
+        ],
+        "relevant": [
+          "rrf"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "cosine",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "A new model responds with headers almost immediately, yet users stare at a blank box for a second. Which measurement should I report?",
+        "retrieved": [
+          "semantic",
+          "breaker",
+          "ngram",
+          "stream",
+          "ttft"
+        ],
+        "relevant": [
+          "ttft"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.2,
+        "citation": "semantic",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "The socket client has a terrible connection. How can my proxy keep streaming without using up all its RAM?",
+        "retrieved": [
+          "websocket",
+          "backpressure",
+          "redis-script",
+          "skip",
+          "rrf"
+        ],
+        "relevant": [
+          "backpressure"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "websocket",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "A locked row at the head of our work list blocks all consumers even though there are other available items. How can the database help?",
+        "retrieved": [
+          "outbox",
+          "skip",
+          "lease-time",
+          "dlq",
+          "cache-aside"
+        ],
+        "relevant": [
+          "skip"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "citation": "outbox",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      },
+      {
+        "question": "Our search surface returns only three useful links in the top five and misses two additional valid ones. Which two metrics capture these different problems?",
+        "retrieved": [
+          "hnsw",
+          "rrf",
+          "crdt",
+          "cache-aside",
+          "negative-cache"
+        ],
+        "relevant": [
+          "precision",
+          "recall"
+        ],
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.0,
+        "citation": "hnsw",
+        "quote_integrity": true,
+        "citation_accuracy": false,
+        "groundedness": false
+      }
+    ]
+  }
+}
