@@ -1,0 +1,172 @@
+[
+  {
+    "id": "lease-fence",
+    "title": "Lease fencing and stale workers",
+    "text": "A lease expires while a paused worker still owns an old copy of the task. A monotonically increasing fencing token identifies the active generation. The destination rejects any stale worker write carrying an older token, including writes from a revived process."
+  },
+  {
+    "id": "heartbeat",
+    "title": "Renewal for long-running tasks",
+    "text": "The worker periodically sends a heartbeat with its lease generation before expiry. This extends the visibility timeout during long tasks. A missed heartbeat alone does not prove process death. Reject renewal after expiration."
+  },
+  {
+    "id": "outbox",
+    "title": "Transactional outbox and broker outages",
+    "text": "Write business state and the outbox event in one database transaction. An independent relay retries publication after a broker outage. A crash between publish and acknowledgement can duplicate an event, so consumers must deduplicate by event ID."
+  },
+  {
+    "id": "inbox",
+    "title": "Consumer idempotency and redelivery",
+    "text": "Insert the event ID into a unique inbox table in the same transaction as the business update. A duplicate delivery violates the uniqueness constraint and skips the update. Commit the broker offset only after the local transaction commits."
+  },
+  {
+    "id": "retry-jitter",
+    "title": "Exponential backoff with jitter",
+    "text": "When a dependency recovers, synchronized retries produce another traffic spike. Sample a random delay between zero and a capped exponential ceiling to spread requests over time. Limit the total retry budget."
+  },
+  {
+    "id": "breaker",
+    "title": "Half-open circuit probes",
+    "text": "An open circuit breaker fails requests immediately during an outage. After the cooldown, admit a single half-open probe. Probe success closes the circuit while failure opens it for another interval."
+  },
+  {
+    "id": "bucket",
+    "title": "Token bucket capacity",
+    "text": "An idle token bucket refills at a fixed rate up to its capacity. Capacity bounds the initial burst of requests. Refill rate controls sustained throughput over long intervals."
+  },
+  {
+    "id": "sliding",
+    "title": "Sliding window counters",
+    "text": "A sliding window limiter stores recent request timestamps and expires them as time advances. This avoids the double burst near fixed interval boundaries. Each stored timestamp consumes memory until it expires."
+  },
+  {
+    "id": "redis-script",
+    "title": "Atomic Redis admission",
+    "text": "Run quota checks and deduction inside one Redis Lua script. Concurrent clients then cannot spend the same remaining token. Read server time within the script to avoid client clock skew."
+  },
+  {
+    "id": "cache-aside",
+    "title": "Cache-aside misses",
+    "text": "On a cache miss the application reads from the authoritative database, then populates the cache. Invalidating on write and expiring stale entries bound staleness. A stale reader can still repopulate an older value."
+  },
+  {
+    "id": "singleflight",
+    "title": "Cache stampede prevention",
+    "text": "A hot cache entry can expire while thousands of clients request the same key. Coalescing concurrent misses into one in-flight fetch per key prevents a cache stampede. Waiting callers share the first successful response."
+  },
+  {
+    "id": "negative-cache",
+    "title": "Negative caching",
+    "text": "Cache a missing record with a short TTL to absorb repeated lookups for absent keys. This reduces database load but may temporarily hide records created soon after the lookup."
+  },
+  {
+    "id": "semantic",
+    "title": "Semantic cache isolation",
+    "text": "A semantic cache reuses nearby prompt embeddings. Partition cache entries by tenant, model, generation parameters and context version. A high similarity score alone cannot protect private data or distinguish a negated instruction."
+  },
+  {
+    "id": "cosine",
+    "title": "Cosine similarity and unit vectors",
+    "text": "Cosine similarity divides the dot product by the product of the two vector norms. With unit-length embeddings the dot product equals cosine similarity. A zero vector has undefined cosine similarity."
+  },
+  {
+    "id": "rrf",
+    "title": "Reciprocal rank fusion",
+    "text": "Reciprocal rank fusion sums one divided by a constant plus each result rank across retrieval branches. It combines lexical and vector lists without comparing incompatible raw scores. A missing branch contributes zero."
+  },
+  {
+    "id": "inverted",
+    "title": "PostgreSQL full-text search",
+    "text": "A tsvector stores normalized lexemes and optional positions. A GIN inverted index maps each lexeme to matching rows. The index finds candidates while ts_rank_cd scores the matches."
+  },
+  {
+    "id": "chunking",
+    "title": "Overlapping document chunks",
+    "text": "Splitting a long document at fixed boundaries can separate a question from its answer. Repeating a short overlap between adjacent chunks preserves boundary context, at the cost of extra vector storage."
+  },
+  {
+    "id": "recall",
+    "title": "Retrieval recall at k",
+    "text": "Recall at k divides the number of relevant documents among the first k results by the number of relevant documents in the full gold set. Moving a relevant document inside that cutoff does not change recall."
+  },
+  {
+    "id": "mrr",
+    "title": "Mean reciprocal rank",
+    "text": "For each query use the reciprocal of the first relevant rank. A missing hit contributes zero. Mean reciprocal rank averages those values and rewards a relevant result near the top."
+  },
+  {
+    "id": "ttft",
+    "title": "Time to first token",
+    "text": "Measure time to first token from request start to the first nonempty text delta. An HTTP response header or a role-only stream event can precede user-visible output. End-to-end latency includes all later tokens."
+  },
+  {
+    "id": "stream",
+    "title": "Streaming fallback boundary",
+    "text": "Retry an upstream model before committing the first event. After partial output reaches the client, terminate an interrupted stream with an explicit error. Switching models after output can silently splice two incompatible answers."
+  },
+  {
+    "id": "sse",
+    "title": "Server-sent event framing",
+    "text": "A blank line terminates a server-sent event. The parser joins consecutive data fields with a newline and ignores comment lines. Transport packets can split a single event, so maintain an incremental buffer."
+  },
+  {
+    "id": "backpressure",
+    "title": "Backpressure on slow connections",
+    "text": "When a writable socket buffer fills, pause reading upstream until the drain signal arrives. Backpressure prevents memory growth for a slow downstream reader. Apply a total deadline to stop stalled requests."
+  },
+  {
+    "id": "skip",
+    "title": "Postgres queue contention",
+    "text": "SELECT FOR UPDATE SKIP LOCKED lets separate workers claim different available jobs without waiting for rows held by another transaction. Keep the claim transaction short. This technique cannot guarantee strict FIFO order."
+  },
+  {
+    "id": "wal",
+    "title": "Write-ahead logging",
+    "text": "PostgreSQL flushes write-ahead log records to durable storage before writing modified data pages. Crash recovery replays WAL from a checkpoint to restore committed changes. Synchronous commit waits for durable log writes."
+  },
+  {
+    "id": "dlq",
+    "title": "Dead-letter queues",
+    "text": "A poison message that repeatedly fails validation can block useful work. After a finite retry budget, move it to a dead-letter queue. An operator can inspect its error, fix the cause and replay the message."
+  },
+  {
+    "id": "lease-time",
+    "title": "Visibility timeouts",
+    "text": "Unacknowledged jobs become available again after a visibility timeout. A short timeout improves crash recovery but can redeliver work that is still running. Long tasks need periodic renewal."
+  },
+  {
+    "id": "hnsw",
+    "title": "Approximate vector search",
+    "text": "HNSW searches a layered proximity graph instead of scanning every vector. Increasing the search candidate budget generally improves recall at a latency cost. Compare approximate search against an exact scan."
+  },
+  {
+    "id": "bm25",
+    "title": "Lexical scoring",
+    "text": "BM25 scores term matches using inverse document frequency, term-frequency saturation and document length normalization. It can retrieve rare exact identifiers without understanding their meaning."
+  },
+  {
+    "id": "ngram",
+    "title": "Character n-grams",
+    "text": "Character n-grams split a token into overlapping character sequences. A trigram index can find approximate matches even when a user misspells part of a term."
+  },
+  {
+    "id": "crdt",
+    "title": "Concurrent document edits",
+    "text": "A conflict-free replicated data type integrates concurrent edits from replicas in different orders. If replicas receive the same operations they can converge without a central total ordering service."
+  },
+  {
+    "id": "websocket",
+    "title": "Recovering a disconnected client",
+    "text": "A client reconnects with the last sequence number it observed. A server replays missed WebSocket events or sends a fresh snapshot if history has expired."
+  },
+  {
+    "id": "tx-lock",
+    "title": "Optimistic concurrency",
+    "text": "Compare a document version during UPDATE. A zero-row update signals a stale client revision. Re-read current state and reapply a safe change, or return a conflict for human review."
+  },
+  {
+    "id": "precision",
+    "title": "Precision at k",
+    "text": "Precision at k divides the count of relevant results in the first k positions by k. It rewards returning few irrelevant results at the chosen depth."
+  }
+]

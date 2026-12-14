@@ -1,0 +1,231 @@
+[
+  {
+    "question": "How does a destination reject writes from a stale worker after a lease expires?",
+    "relevant": [
+      "lease-fence"
+    ],
+    "support": [
+      "fencing token"
+    ]
+  },
+  {
+    "question": "Why renew the visibility timeout during long tasks?",
+    "relevant": [
+      "heartbeat",
+      "lease-time"
+    ],
+    "support": [
+      "renewal",
+      "heartbeat"
+    ]
+  },
+  {
+    "question": "How can an outbox preserve publication after a broker outage?",
+    "relevant": [
+      "outbox"
+    ],
+    "support": [
+      "one database transaction"
+    ]
+  },
+  {
+    "question": "What table prevents duplicate consumer updates during redelivery?",
+    "relevant": [
+      "inbox"
+    ],
+    "support": [
+      "unique inbox"
+    ]
+  },
+  {
+    "question": "How can random delays prevent synchronized retry spikes?",
+    "relevant": [
+      "retry-jitter"
+    ],
+    "support": [
+      "random delay"
+    ]
+  },
+  {
+    "question": "What does a half-open circuit admit after cooldown?",
+    "relevant": [
+      "breaker"
+    ],
+    "support": [
+      "single half-open probe"
+    ]
+  },
+  {
+    "question": "Which token bucket setting bounds the initial burst?",
+    "relevant": [
+      "bucket"
+    ],
+    "support": [
+      "capacity"
+    ]
+  },
+  {
+    "question": "Which rate limiter avoids double bursts near fixed boundaries?",
+    "relevant": [
+      "sliding"
+    ],
+    "support": [
+      "sliding window"
+    ]
+  },
+  {
+    "question": "How do concurrent Redis clients avoid spending the same quota token?",
+    "relevant": [
+      "redis-script"
+    ],
+    "support": [
+      "lua script"
+    ]
+  },
+  {
+    "question": "How can one fetch prevent a cache stampede when a hot key expires?",
+    "relevant": [
+      "singleflight"
+    ],
+    "support": [
+      "coalescing"
+    ]
+  },
+  {
+    "question": "How do I reduce repeated lookups for absent records?",
+    "relevant": [
+      "negative-cache"
+    ],
+    "support": [
+      "short ttl"
+    ]
+  },
+  {
+    "question": "What must be included in a semantic cache partition to isolate private responses?",
+    "relevant": [
+      "semantic"
+    ],
+    "support": [
+      "tenant"
+    ]
+  },
+  {
+    "question": "When does the dot product equal cosine similarity?",
+    "relevant": [
+      "cosine"
+    ],
+    "support": [
+      "unit-length"
+    ]
+  },
+  {
+    "question": "How can we combine retrieval lists whose raw scores are incompatible?",
+    "relevant": [
+      "rrf"
+    ],
+    "support": [
+      "reciprocal rank fusion"
+    ]
+  },
+  {
+    "question": "Which PostgreSQL inverted index maps lexemes to matching rows?",
+    "relevant": [
+      "inverted"
+    ],
+    "support": [
+      "gin"
+    ]
+  },
+  {
+    "question": "What preserves context at boundaries between adjacent document chunks?",
+    "relevant": [
+      "chunking"
+    ],
+    "support": [
+      "overlap"
+    ]
+  },
+  {
+    "question": "How do the denominators differ in precision at k and recall at k?",
+    "relevant": [
+      "recall",
+      "precision"
+    ],
+    "support": [
+      "by k",
+      "full gold set"
+    ]
+  },
+  {
+    "question": "Which ranking metric rewards the first relevant hit near the top?",
+    "relevant": [
+      "mrr"
+    ],
+    "support": [
+      "mean reciprocal rank"
+    ]
+  },
+  {
+    "question": "When should a timer stop for time to first token in a stream?",
+    "relevant": [
+      "ttft"
+    ],
+    "support": [
+      "first nonempty text delta"
+    ]
+  },
+  {
+    "question": "Why avoid streaming fallback after partial output reaches the client?",
+    "relevant": [
+      "stream"
+    ],
+    "support": [
+      "splice"
+    ]
+  },
+  {
+    "question": "What delimiter ends a server-sent event across multiple transport packets?",
+    "relevant": [
+      "sse"
+    ],
+    "support": [
+      "blank line"
+    ]
+  },
+  {
+    "question": "How does backpressure bound memory when a downstream reader is slow?",
+    "relevant": [
+      "backpressure"
+    ],
+    "support": [
+      "pause reading"
+    ]
+  },
+  {
+    "question": "How can Postgres workers claim jobs without waiting on rows locked by other workers?",
+    "relevant": [
+      "skip"
+    ],
+    "support": [
+      "skip locked"
+    ]
+  },
+  {
+    "question": "What does crash recovery replay from a checkpoint in PostgreSQL?",
+    "relevant": [
+      "wal"
+    ],
+    "support": [
+      "wal"
+    ]
+  },
+  {
+    "question": "Where can an operator inspect and replay a poison message after repeated failures?",
+    "relevant": [
+      "dlq"
+    ],
+    "support": [
+      "dead-letter queue"
+    ]
+  }
+]

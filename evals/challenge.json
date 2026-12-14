@@ -1,0 +1,94 @@
+[
+  {
+    "question": "A machine resumes after a stop-the-world pause. Its replacement already finished the job. What stops the old machine clobbering the result?",
+    "relevant": [
+      "lease-fence"
+    ],
+    "support": [
+      "fencing token"
+    ]
+  },
+  {
+    "question": "The DB says the order shipped but the broker was unavailable. How can we make sure downstream subscribers eventually hear about it?",
+    "relevant": [
+      "outbox"
+    ],
+    "support": [
+      "outbox event"
+    ]
+  },
+  {
+    "question": "The service is healthy again but all my clients keep waking up together and knocking it over. How do I scatter those attempts?",
+    "relevant": [
+      "retry-jitter"
+    ],
+    "support": [
+      "random delay"
+    ]
+  },
+  {
+    "question": "An item that never existed gets searched thousands of times a minute. Can we spare the database without permanently hiding a later insert?",
+    "relevant": [
+      "negative-cache"
+    ],
+    "support": [
+      "missing record"
+    ]
+  },
+  {
+    "question": "I see perfect scores if the answer lands fifth or first. Which evaluation would reward putting the useful link at the top instead?",
+    "relevant": [
+      "mrr"
+    ],
+    "support": [
+      "reciprocal"
+    ]
+  },
+  {
+    "question": "Two ranked lists disagree. One gives cosine distances and another assigns text weights. Can I merge them without calibrating the scores?",
+    "relevant": [
+      "rrf"
+    ],
+    "support": [
+      "result rank"
+    ]
+  },
+  {
+    "question": "A new model responds with headers almost immediately, yet users stare at a blank box for a second. Which measurement should I report?",
+    "relevant": [
+      "ttft"
+    ],
+    "support": [
+      "nonempty text delta"
+    ]
+  },
+  {
+    "question": "The socket client has a terrible connection. How can my proxy keep streaming without using up all its RAM?",
+    "relevant": [
+      "backpressure"
+    ],
+    "support": [
+      "drain signal"
+    ]
+  },
+  {
+    "question": "A locked row at the head of our work list blocks all consumers even though there are other available items. How can the database help?",
+    "relevant": [
+      "skip"
+    ],
+    "support": [
+      "skip locked"
+    ]
+  },
+  {
+    "question": "Our search surface returns only three useful links in the top five and misses two additional valid ones. Which two metrics capture these different problems?",
+    "relevant": [
+      "precision",
+      "recall"
+    ],
+    "support": [
+      "by k",
+      "full gold set"
+    ]
+  }
+]
