@@ -1,0 +1,10 @@
+**
+!apps/
+!apps/rag-service/
+!apps/rag-service/*.py
+!apps/rag-service/*.sql
+!apps/rag-service/requirements.txt
+!evals/
+!evals/*.json
+!evals/*.py
+**/__pycache__
