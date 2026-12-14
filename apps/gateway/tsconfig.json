@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"ES2024","module":"NodeNext","moduleResolution":"NodeNext","esModuleInterop":true,"verbatimModuleSyntax":true,"skipLibCheck":true,"types":["node"]},"include":["src","test"]}

@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id String @id
+  name String
+  rpm Int
+  tpm Int
+  budgetMicros Int
+  spentMicros Int @default(0)
+  keys ApiKey[]
+  logs RequestLog[]
+}
+
+model ApiKey {
+  id String @id @default(uuid())
+  tenantId String
+  tenant Tenant @relation(fields:[tenantId],references:[id])
+  hash String @unique
+  prefix String
+  label String
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  @@index([tenantId])
+}
+
+model RequestLog {
+  id String @id
+  tenantId String
+  tenant Tenant @relation(fields:[tenantId],references:[id])
+  provider String
+  promptTokens Int
+  completionTokens Int
+  ttftMs Float
+  latencyMs Float
+  overheadMs Float
+  costMicros Int
+  savedMicros Int
+  cacheHit Boolean
+  fallback Boolean
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([tenantId,createdAt])
+}
+
+model Reservation {
+  id String @id
+  tenantId String
+  micros Int
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}
