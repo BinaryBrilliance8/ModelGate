@@ -37,3 +37,5 @@ node tests/budget-race.mjs
 compose --profile proof run --no-deps --rm --user "$(id -u):$(id -g)" load
 python3 loadtest/format.py "$output/load.json" | tee "$output/load.md"
 python3 tests/monitor.py
+# Repeat against a warm cache and a full rolling analytics window.
+node --test tests/integration.mjs

@@ -7,6 +7,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 
 const base = (process.env.BASE_URL || 'http://127.0.0.1:8088').replace(/\/$/, '');
 const run = randomUUID();
+const probes = new Map();
 const env = process.env;
 const admin = env.ADMIN_TOKEN;
 const demo = env.DEMO_API_KEY;
@@ -47,7 +48,7 @@ async function complete(prompt, options) {
   const content = body.choices?.[0]?.message?.content;
   assert.ok(typeof content === 'string' && content.length > 0, 'no assistant completion');
   return {
-    content, ms, cache: response.headers.get('X-Cache'),
+    id: body.id, content, ms, cache: response.headers.get('X-Cache'),
     type: response.headers.get('X-Cache-Type'), provider: response.headers.get('X-Provider'),
   };
 }
@@ -162,6 +163,8 @@ test('exact hits save work while a different tenant receives an independent miss
     assert.equal(again.cache, 'HIT');
     assert.equal(again.type, 'exact');
     assert.equal(again.content, first.content);
+    probes.set('miss', first.id);
+    probes.set('hit', again.id);
     misses.push(first.ms);
     hits.push(again.ms);
   }
@@ -180,16 +183,16 @@ test('semantic lookup reuses paraphrases and preserves tenant boundaries', async
   ];
   const misses = [], hits = [];
   for (const [question, paraphrase] of pairs) {
-    const cold = await complete(question, opts);
+    const cold = await complete(run + " " + question, opts);
     assert.equal(cold.cache, 'MISS');
-    const warm = await complete(paraphrase, opts);
+    const warm = await complete(run + " " + paraphrase, opts);
     assert.equal(warm.cache, 'HIT');
     assert.equal(warm.type, 'semantic');
     assert.equal(warm.content, cold.content);
     misses.push(cold.ms);
     hits.push(warm.ms);
   }
-  const independent = await complete('Reboot service please', { ...opts, key: evalKey });
+  const independent = await complete(run + ' Reboot service please', { ...opts, key: evalKey });
   assert.equal(independent.cache, 'MISS');
   t.diagnostic('HTTP semantic median miss=' + median(misses).toFixed(2) + ' ms hit=' + median(hits).toFixed(2) + ' ms');
   assert.ok(median(hits) < median(misses));
@@ -210,9 +213,17 @@ async function burst(key, expected, prompt, maxTokens) {
 }
 
 test('atomic RPM and TPM limits hold across concurrent bursts', async () => {
-  await burst(env.BURST_API_KEY, 3, 'short', 16);
+  async function quota(prefix, rpm, tpm) {
+    const id = prefix + '-' + run;
+    await read(await request('/admin/tenants', {key:admin,method:'POST',
+      body:{id,name:'Disposable quota test',rpm,tpm,budgetMicros:1000000}}), 201);
+    const result = await read(await request('/admin/keys',{key:admin,method:'POST',
+      body:{tenantId:id,label:'Burst quota test'}}),201);
+    return result.key;
+  }
+  await burst(await quota('rpm',3,100000), 3, 'short', 16);
   // 60 ASCII bytes plus role/framing and 32 reserved completion tokens fit once in 160 TPM.
-  await burst(env.TPM_API_KEY, 1, 't'.repeat(60), 32);
+  await burst(await quota('tpm',1000,160), 1, 't'.repeat(60), 32);
 });
 
 test('a refused budget reservation cannot change the balance', async () => {
@@ -241,6 +252,7 @@ test('a post-commit fault ends the prefix with an error and never splices a fall
 test('timeouts before first text select the secondary without exposing partial data', async () => {
   const result = await complete('deadline', { headers: injected('timeout') });
   assert.equal(result.provider, 'mock-groq');
+  probes.set('fallback', result.id);
   assert.equal(result.content, 'Mock response: deadline');
   assert.equal((await complete('reset after timeout')).provider, 'mock-openai');
 });
@@ -258,9 +270,27 @@ test('a failing primary opens its circuit, gets bypassed, then accepts one recov
 });
 
 test('the asynchronous telemetry log records usage, timings, fallbacks and cache savings', async () => {
-  const baseline = initial.stats;
-  await eventually(({ stats }) => stats.requests > baseline.requests &&
-    stats.fallbacks >= baseline.fallbacks + 4 && stats.cacheHits >= baseline.cacheHits + 12 &&
-    stats.costMicros > baseline.costMicros && stats.savedMicros > baseline.savedMicros &&
-    stats.ttftMs > 0 && stats.p95Ms > 0, 5000, 'asynchronous telemetry did not catch up');
+  assert.equal(probes.size, 3);
+  for (const [kind, id] of probes) {
+    const path = '/admin/requests/' + id;
+    await read(await request(path, {key:demo}), 403);
+    const start = performance.now();
+    for (;;) {
+      const response = await request(path, {key:admin});
+      if (response.status === 404 && elapsed(start) < 5000) {
+        await response.arrayBuffer();
+        await pause(100);
+        continue;
+      }
+      const row = await read(response);
+      assert.equal(row.id, id);
+      assert.equal(row.tenantId, 'demo');
+      assert.equal(row.fallback, kind === 'fallback');
+      assert.equal(row.cacheHit, kind === 'hit');
+      assert.equal(row.costMicros > 0, kind !== 'hit');
+      assert.equal(row.savedMicros > 0, kind === 'hit');
+      assert.ok(row.promptTokens && row.completionTokens && row.latencyMs > 0 && row.ttftMs >= 0);
+      break;
+    }
+  }
 });

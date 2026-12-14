@@ -120,6 +120,12 @@ export async function makeServer(c:Config){
         choices:[{index:0,message:{role:'assistant',content:a.content},finish_reason:a.finish}],usage});
     }
   });
+  app.get('/admin/requests/:id',async(req,res)=>{
+    const id=validated(z.string().regex(/^chatcmpl-[a-f0-9-]{36}$/),req.params.id);
+    const row=await db.db.requestLog.findUnique({where:{id}});
+    if(!row)throw new Problem(404,'not_found');
+    res.json(row);
+  });
   app.use((_req,_res,next)=>next(new Problem(404,'not_found')));
   app.use((e:unknown,_req:Request,res:Response,_next:NextFunction)=>{
     if(res.destroyed||res.writableEnded)return;
